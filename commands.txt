@@ -1,0 +1,43 @@
+One time setup:
+- Install wsl2
+- Install docker desktop
+- Copy project to ~/parking-dbms
+- Goto the project root directory: cd ~/parking-dbms
+- Open docker desktop
+- Install the docker container once: docker run -d --name oracle-db -p 1521:1521 --env-file .env -v "$(pwd)/init-db":/opt/oracle/scripts/startup container-registry.oracle.com/database/free:latest
+- Stop the container: docker rm -f oracle-db
+- Close docker desktop
+- Goto the backend directory: cd ~/parking-dbms/backend
+- Create a python environment: python3 -m venv .venv
+- Install the dependencies: .venv/bin/pip install python-dotenv oracledb "fastapi[standard]"
+
+
+Then when you want to run the project the next time:
+Open docker desktop.
+Open three terminals:
+
+Terminal 1 — Start the database (only if not already running):
+cd ~/parking-dbms
+code .
+docker rm -f oracle-db
+docker run -d --name oracle-db -p 1521:1521 --env-file .env -v "$(pwd)/init-db":/opt/oracle/scripts/startup container-registry.oracle.com/database/free:latest
+
+Terminal 2 — Start the backend:
+cd ~/parking-dbms/backend
+.venv/bin/uvicorn main:app --reload
+
+Terminal 3 — Serve the frontend:
+cd ~/parking-dbms/frontend
+python3 -m http.server 3000
+
+Then open http://localhost:3000 in a browser.
+
+
+After showcasing the project, to shut it down:
+Close vscode
+Run: docker rm -f oracle-db in Terminal 1, and then close it
+Press Ctrl+c in Terminal 2, and then close it
+Press Ctrl+c in Terminal 3, and then close it
+Close docker desktop
+
+

@@ -1,0 +1,15 @@
+# --- Oracle Database Configuration ---
+DB_USER=system
+ORACLE_PWD=srissbliss
+DB_PASSWORD=srissbliss
+DB_HOST=localhost
+DB_PORT=1521
+DB_SERVICE=FREEPDB1
+
+# Generated DSN (Data Source Name)
+# Connection string: host:port/service
+DB_DSN=localhost:1521/FREEPDB1
+
+# --- Application Settings ---
+APP_DEBUG=True
+APP_ENV=development

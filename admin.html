@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Parking – Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Smart Parking — Admin</h1>
+  <nav class="tab-bar">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="slots">Slots</button>
+    <button class="tab" data-tab="logs">Logs</button>
+    <button class="tab" data-tab="reports">Reports</button>
+  </nav>
+  <div class="spacer"></div>
+  <span id="adminInfo"></span>
+  <button class="btn-danger" id="logoutBtn" style="margin-left:12px">Logout</button>
+</header>
+
+<main>
+
+  <!-- ── DASHBOARD ─────────────────────────────── -->
+  <div class="view active" id="tab-dashboard">
+    <div class="card-row" id="summaryCards">
+      <div class="card"><div class="clabel">Loading…</div></div>
+    </div>
+    <button onclick="loadDashboard()">Refresh</button>
+  </div>
+
+  <!-- ── SLOTS ─────────────────────────────────── -->
+  <div class="view" id="tab-slots">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="section-title" style="margin:0;border:0">All Parking Slots</div>
+      <button onclick="loadAdminSlots()">Refresh</button>
+    </div>
+    <div id="adminSlotsTable"></div>
+  </div>
+
+  <!-- ── LOGS ──────────────────────────────────── -->
+  <div class="view" id="tab-logs">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="section-title" style="margin:0;border:0">All Bookings &amp; Logs</div>
+      <button onclick="loadLogs()">Refresh</button>
+    </div>
+    <div id="logsTable"></div>
+  </div>
+
+  <!-- ── REPORTS ───────────────────────────────── -->
+  <div class="view" id="tab-reports">
+    <div class="form-row" style="margin-bottom:24px">
+      <div class="field">
+        <label>From</label>
+        <input type="date" id="reportStart" value="2026-05-01">
+      </div>
+      <div class="field">
+        <label>To</label>
+        <input type="date" id="reportEnd" value="2026-05-31">
+      </div>
+      <button onclick="loadReports()">Generate</button>
+    </div>
+
+    <div class="section-title">Usage by Location</div>
+    <div id="usageTable" style="margin-bottom:28px"></div>
+
+    <div class="section-title">Revenue by Day</div>
+    <div id="revenueTable"></div>
+  </div>
+
+</main>
+
+<!-- ── STATUS MODAL ──────────────────────────── -->
+<div class="overlay" id="statusOverlay">
+  <div class="modal">
+    <h3>Update Slot Status</h3>
+    <p id="statusSlotInfo" style="color:var(--muted);font-size:12px;margin-bottom:16px"></p>
+    <div class="field" style="margin-bottom:16px">
+      <label>New Status</label>
+      <select id="newStatus">
+        <option>Available</option>
+        <option>Occupied</option>
+        <option>Maintenance</option>
+      </select>
+    </div>
+    <div id="statusMsg"></div>
+    <div class="modal-actions">
+      <button onclick="closeStatusModal()">Cancel</button>
+      <button class="btn-primary" onclick="submitStatusChange()">Update</button>
+    </div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
